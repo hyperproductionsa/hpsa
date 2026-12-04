@@ -1,11 +1,39 @@
 [
     {
+        "cat": "HYP153",
+        "artist": "Willard Jansen",
+        "title": "Red Soil",
+        "upc": "",
+        "release_date": "2027-01-08",
+        "release_status": "Reviewing",
+        "release_type": "Single",
+        "main_genre": "Dance",
+        "artwork_url": "https://cdn.hyperproduction.co.za/artworks/HYP153.png",
+        "release_url": "https://hyperproduction.co.za/releases/HYP153.html",
+        "tracks": [
+            {
+                "track_number": 1,
+                "isrc": "ZASY52600052",
+                "artist": "Willard Jansen",
+                "title": "Red Soil",
+                "mix": ""
+            }
+        ],
+        "stores": {
+            "Spotify": "",
+            "Apple Music": "",
+            "Traxsource": "",
+            "Youtube": "",
+            "Beatport": ""
+        }
+    },
+    {
         "cat": "HYP152",
         "artist": "Duncan R32",
         "title": "27",
-        "upc": "",
+        "upc": "612891358919",
         "release_date": "2027-01-01",
-        "release_status": "Reviewing",
+        "release_status": "Delivered",
         "release_type": "Single",
         "main_genre": "Dance",
         "artwork_url": "https://cdn.hyperproduction.co.za/artworks/HYP152.png",
@@ -22,7 +50,7 @@
         "stores": {
             "Spotify": "",
             "Apple Music": "",
-            "Traxsource": "",
+            "Traxsource": "https://www.traxsource.com/title/2918258/27",
             "Youtube": "",
             "Beatport": ""
         }
@@ -50,18 +78,18 @@
         "stores": {
             "Spotify": "",
             "Apple Music": "https://itunes.apple.com/us/album/naua-naue/id6834019644",
-            "Traxsource": "",
+            "Traxsource": "https://www.traxsource.com/title/2917363/naua-naue",
             "Youtube": "",
             "Beatport": ""
         }
     },
     {
         "cat": "HYP150",
-        "artist": "MAX STAN",
-        "title": "Te Sigo Esperando",
-        "upc": "612891356137",
+        "artist": "HyperSOUL-X, Sontshikazi",
+        "title": "Moya",
+        "upc": "",
         "release_date": "2026-12-18",
-        "release_status": "Delivered",
+        "release_status": "Reviewing",
         "release_type": "Single",
         "main_genre": "Dance",
         "artwork_url": "https://cdn.hyperproduction.co.za/artworks/HYP150.png",
@@ -69,10 +97,17 @@
         "tracks": [
             {
                 "track_number": 1,
-                "isrc": "ZASY52600048",
-                "artist": "Max Stan",
-                "title": "Te Sigo Esperando",
-                "mix": ""
+                "isrc": "ZASY52600051",
+                "artist": "HyperSOUL-X, Sontshikazi",
+                "title": "Moya",
+                "mix": "a Lieutenant-X Edit"
+            },
+            {
+                "track_number": 2,
+                "isrc": "ZASY52600024",
+                "artist": "HyperSOUL-X, Sontshikazi",
+                "title": "Moya",
+                "mix": "Main HT"
             }
         ],
         "stores": {
@@ -106,7 +141,7 @@
         "stores": {
             "Spotify": "",
             "Apple Music": "https://itunes.apple.com/us/album/passion/id6832264545",
-            "Traxsource": "",
+            "Traxsource": "https://www.traxsource.com/title/2914036/passion",
             "Youtube": "",
             "Beatport": ""
         }
@@ -145,7 +180,7 @@
         "title": "1001 Nights",
         "upc": "612891346732",
         "release_date": "2026-11-27",
-        "release_status": "Delivered",
+        "release_status": "Live",
         "release_type": "Single",
         "main_genre": "Dance",
         "artwork_url": "https://cdn.hyperproduction.co.za/artworks/HYP147.png",
@@ -173,7 +208,7 @@
         "title": "The Tale of Human Labor",
         "upc": "612891346770",
         "release_date": "2026-11-20",
-        "release_status": "Delivered",
+        "release_status": "Live",
         "release_type": "Single",
         "main_genre": "Dance",
         "artwork_url": "https://cdn.hyperproduction.co.za/artworks/HYP146.png",
@@ -201,7 +236,7 @@
         "title": "IZITHA",
         "upc": "612891320619",
         "release_date": "2026-11-13",
-        "release_status": "Delivered",
+        "release_status": "Live",
         "release_type": "Single",
         "main_genre": "Dance",
         "artwork_url": "https://cdn.hyperproduction.co.za/artworks/HYP145.png",
@@ -3379,7 +3414,7 @@
         "title": "Ancient Garden",
         "upc": "795397806709",
         "release_date": "2023-06-10",
-        "release_status": "Processing",
+        "release_status": "Deleted",
         "release_type": "Single",
         "main_genre": "Dance",
         "artwork_url": "https://cdn.hyperproduction.co.za/artworks/HYP050.png",

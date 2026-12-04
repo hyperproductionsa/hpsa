@@ -1,21 +1,29 @@
 [
     {
+        "Catalogue Number": "HYP152",
+        "Release Artist": "Duncan R32",
+        "Release Title": "27",
+        "Traxsource": "https://www.traxsource.com/title/2918258/27"
+    },
+    {
         "Catalogue Number": "HYP151",
         "Release Artist": "Luca Lyj",
         "Release Title": "Naua Naue",
-        "Apple Music": "https://itunes.apple.com/us/album/naua-naue/id6834019644"
+        "Apple Music": "https://itunes.apple.com/us/album/naua-naue/id6834019644",
+        "Traxsource": "https://www.traxsource.com/title/2917363/naua-naue"
     },
     {
         "Catalogue Number": "HYP150",
-        "Release Artist": "MAX STAN",
-        "Release Title": "Te Sigo Esperando",
+        "Release Artist": "HyperSOUL-X, Sontshikazi",
+        "Release Title": "Moya",
         "Apple Music": "https://itunes.apple.com/us/album/te-sigo-esperando/id6834019743"
     },
     {
         "Catalogue Number": "HYP149",
         "Release Artist": "Lieutenant-X, Sabrina Masenya",
         "Release Title": "Passion",
-        "Apple Music": "https://itunes.apple.com/us/album/passion/id6832264545"
+        "Apple Music": "https://itunes.apple.com/us/album/passion/id6832264545",
+        "Traxsource": "https://www.traxsource.com/title/2914036/passion"
     },
     {
         "Catalogue Number": "HYP148",
