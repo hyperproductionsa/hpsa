@@ -57,7 +57,8 @@ export default {
     const url=new URL(request.url);
     if(request.method!=="GET"&&request.method!=="HEAD") return new Response("Method Not Allowed",{status:405,headers:{Allow:"GET, HEAD"}});
     if(!env.DB) return new Response("Release database binding is not configured.",{status:503});
-    if(url.pathname==="/releases/sitemap.xml") { try { return await releaseSitemap(env); } catch(error) { console.error("D1 sitemap query failed",error); return new Response("Sitemap unavailable",{status:503}); } }\n    if(url.pathname==="/api/releases"||url.pathname==="/api/releases/") {
+    if(url.pathname==="/releases/sitemap.xml") { try { return await releaseSitemap(env); } catch(error) { console.error("D1 sitemap query failed",error); return new Response("Sitemap unavailable",{status:503}); } }
+    if(url.pathname==="/api/releases"||url.pathname==="/api/releases/") {
       try { return json(await allReleases(env)); } catch(error) { console.error("D1 release catalogue query failed",error); return json({error:"Release catalogue unavailable"},503); }
     }
     const match=url.pathname.match(/^\/api\/releases\/(HYP\d{3,})\/?$/i);
