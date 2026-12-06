@@ -30,6 +30,17 @@ function dateLabel(value) {
   const [y,m,d]=value.split("-").map(Number);
   return new Date(Date.UTC(y,m-1,d)).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
 }
+async function releaseSitemap(env) {
+  const result=await env.DB.prepare("SELECT cat, COALESCE(substr(synced_at,1,10),release_date) AS lastmod FROM releases ORDER BY CAST(SUBSTR(cat,4) AS INTEGER) DESC").all();
+  const urls=['<url><loc>'+SITE+'/releases/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>'];
+  for(const row of result.results||[]) {
+    const cat=String(row.cat||"");
+    if(!/^HYP\\d{3,}$/i.test(cat)) continue;
+    const lastmod=/^\\d{4}-\\d{2}-\\d{2}$/.test(row.lastmod||"")?'<lastmod>'+row.lastmod+'</lastmod>':"";
+    urls.push('<url><loc>'+SITE+'/releases/'+encodeURIComponent(cat)+'/</loc>'+lastmod+'<changefreq>weekly</changefreq><priority>0.8</priority></url>');
+  }
+  return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.join("")+'</urlset>',{headers:{"Content-Type":"application/xml;charset=utf-8","Cache-Control":"public, max-age=300"}});
+}
 function releasePage(r) {
   const title=r.title+" | Hyper Production (SA)";
   const description=(r.artist+" - "+r.title+". "+r.tracks.length+" track"+(r.tracks.length===1?"":"s")+". Released "+dateLabel(r.release_date)+" on Hyper Production (SA).").trim();
@@ -46,7 +57,7 @@ export default {
     const url=new URL(request.url);
     if(request.method!=="GET"&&request.method!=="HEAD") return new Response("Method Not Allowed",{status:405,headers:{Allow:"GET, HEAD"}});
     if(!env.DB) return new Response("Release database binding is not configured.",{status:503});
-    if(url.pathname==="/api/releases"||url.pathname==="/api/releases/") {
+    if(url.pathname==="/releases/sitemap.xml") { try { return await releaseSitemap(env); } catch(error) { console.error("D1 sitemap query failed",error); return new Response("Sitemap unavailable",{status:503}); } }\n    if(url.pathname==="/api/releases"||url.pathname==="/api/releases/") {
       try { return json(await allReleases(env)); } catch(error) { console.error("D1 release catalogue query failed",error); return json({error:"Release catalogue unavailable"},503); }
     }
     const match=url.pathname.match(/^\/api\/releases\/(HYP\d{3,})\/?$/i);
