@@ -1,5 +1,5 @@
 (function ($) {
-    const releasesUrl = '/releases.json';
+    const releasesUrl = '/api/releases';
     const isMobile = window.matchMedia('(max-width: 767px)').matches;
     const promoWindowDays = 14;
     const fallbackCount = 6;
