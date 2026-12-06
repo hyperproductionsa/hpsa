@@ -87,16 +87,16 @@
 
     async function initCatalog() {
         try {
-            // The releases catalog is driven exclusively by releases.json.
+            // The releases catalog is driven directly by the Releases D1 database.
             // Store links are optional metadata and must never hide a release.
-            const releasesRes = await fetch('/releases.json');
+            const releasesRes = await fetch('/api/releases');
             if (!releasesRes.ok) {
-                throw new Error('Could not fetch releases.json (HTTP ' + releasesRes.status + ')');
+                throw new Error('Could not fetch the D1 release catalogue (HTTP ' + releasesRes.status + ')');
             }
 
             const allReleasesData = await releasesRes.json();
             if (!Array.isArray(allReleasesData)) {
-                throw new Error('Invalid releases.json: expected an array');
+                throw new Error('Invalid D1 release catalogue: expected an array');
             }
 
             allReleases = allReleasesData.filter(function(rel) {
@@ -105,7 +105,7 @@
                        typeof rel.title === 'string';
             });
 
-            console.log('📄 Showing all ' + allReleases.length + ' releases from releases.json');
+            console.log('📄 Showing all ' + allReleases.length + ' releases from D1');
             
             // Sort by catalog number (newest first)
             allReleases.sort(function(a, b) {
@@ -228,7 +228,7 @@
             
             // Create link wrapper
             var link = document.createElement('a');
-            link.href = '/releases/' + rel.cat + '.html';
+            link.href = '/releases/' + rel.cat + '/';
             link.className = 'tile';
             link.style.position = 'relative';
             link.style.display = 'flex';
@@ -266,7 +266,7 @@
 
             // Image
             var img = document.createElement('img');
-            img.src = 'https://cdn.hyperproduction.co.za/artworks/' + rel.cat + '.png';
+            img.src = rel.artwork_url || ('https://cdn.hyperproduction.co.za/artworks/' + rel.cat + '.png');
             img.onerror = function() { this.src = 'https://hyperproduction.co.za/placeholder.png'; };
             img.style.width = '100%';
             img.style.height = 'auto';
