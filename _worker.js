@@ -31,15 +31,31 @@ function dateLabel(value) {
   return new Date(Date.UTC(y,m-1,d)).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"});
 }
 async function releaseSitemap(env) {
-  const result=await env.DB.prepare("SELECT cat, COALESCE(substr(synced_at,1,10),release_date) AS lastmod FROM releases ORDER BY CAST(SUBSTR(cat,4) AS INTEGER) DESC").all();
-  const urls=['<url><loc>'+SITE+'/releases/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>'];
+  const result=await env.DB.prepare("SELECT cat, artist, title, artwork_url, COALESCE(substr(synced_at,1,10),release_date) AS lastmod FROM releases ORDER BY CAST(SUBSTR(cat,4) AS INTEGER) DESC").all();
+  const xmlEsc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
+  const urls=[];
+  const add=(loc,priority,lastmod="",image=null)=>{
+    const modified=/^\\d{4}-\\d{2}-\\d{2}$/.test(lastmod||"")?'<lastmod>'+lastmod+'</lastmod>':"";
+    const imageTag=image&&/^https:\\/\\//i.test(image.url||"")
+      ?'<image:image><image:loc>'+xmlEsc(image.url)+'</image:loc><image:title>'+xmlEsc(image.title||"")+'</image:title></image:image>'
+      :"";
+    urls.push('<url><loc>'+xmlEsc(loc)+'</loc>'+modified+'<changefreq>'+(priority==="1.0"?"weekly":"monthly")+'</changefreq><priority>'+priority+'</priority>'+imageTag+'</url>');
+  };
+  add(SITE+"/","1.0");
+  add(SITE+"/about/","0.6");
+  add(SITE+"/services/","0.7");
+  add(SITE+"/contact/","0.5");
+  add(SITE+"/demo-submission/","0.6");
+  add(SITE+"/privacy/","0.3");
+  add(SITE+"/releases/","1.0");
   for(const row of result.results||[]) {
     const cat=String(row.cat||"");
     if(!/^HYP\\d{3,}$/i.test(cat)) continue;
-    const lastmod=/^\\d{4}-\\d{2}-\\d{2}$/.test(row.lastmod||"")?'<lastmod>'+row.lastmod+'</lastmod>':"";
-    urls.push('<url><loc>'+SITE+'/releases/'+encodeURIComponent(cat)+'/</loc>'+lastmod+'<changefreq>weekly</changefreq><priority>0.8</priority></url>');
+    const releaseUrl=SITE+"/releases/"+encodeURIComponent(cat)+"/";
+    const artwork=row.artwork_url||("https://cdn.hyperproduction.co.za/artworks/"+encodeURIComponent(cat)+".png");
+    add(releaseUrl,"0.8",row.lastmod,{url:artwork,title:[row.artist,row.title].filter(Boolean).join(" - ")});
   }
-  return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.join("")+'</urlset>',{headers:{"Content-Type":"application/xml;charset=utf-8","Cache-Control":"public, max-age=300"}});
+  return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+urls.join("")+'</urlset>',{headers:{"Content-Type":"application/xml;charset=utf-8","Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});
 }
 function releasePage(r) {
   const title=r.title+" | Hyper Production (SA)";
