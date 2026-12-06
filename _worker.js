@@ -35,7 +35,7 @@ async function releaseSitemap(env) {
   const xmlEsc=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
   const urls=[];
   const add=(loc,priority,lastmod="",image=null)=>{
-    const modified=/^\\d{4}-\\d{2}-\\d{2}$/.test(lastmod||"")?'<lastmod>'+lastmod+'</lastmod>':"";
+    const modified=/^\d{4}-\d{2}-\d{2}$/.test(lastmod||"")?'<lastmod>'+lastmod+'</lastmod>':"";
     const imageTag=image&&/^https:\\/\\//i.test(image.url||"")
       ?'<image:image><image:loc>'+xmlEsc(image.url)+'</image:loc><image:title>'+xmlEsc(image.title||"")+'</image:title></image:image>'
       :"";
@@ -50,7 +50,7 @@ async function releaseSitemap(env) {
   add(SITE+"/releases/","1.0");
   for(const row of result.results||[]) {
     const cat=String(row.cat||"");
-    if(!/^HYP\\d{3,}$/i.test(cat)) continue;
+    if(!/^HYP\d{3,}$/i.test(cat)) continue;
     const releaseUrl=SITE+"/releases/"+encodeURIComponent(cat)+"/";
     const artwork=row.artwork_url||("https://cdn.hyperproduction.co.za/artworks/"+encodeURIComponent(cat)+".png");
     add(releaseUrl,"0.8",row.lastmod,{url:artwork,title:[row.artist,row.title].filter(Boolean).join(" - ")});
