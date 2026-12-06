@@ -36,7 +36,7 @@ async function releaseSitemap(env) {
   const urls=[];
   const add=(loc,priority,lastmod="",image=null)=>{
     const modified=/^\d{4}-\d{2}-\d{2}$/.test(lastmod||"")?'<lastmod>'+lastmod+'</lastmod>':"";
-    const imageTag=image&&/^https:\\/\\//i.test(image.url||"")
+    const imageTag=image&&String(image.url||"").toLowerCase().startsWith("https://")
       ?'<image:image><image:loc>'+xmlEsc(image.url)+'</image:loc><image:title>'+xmlEsc(image.title||"")+'</image:title></image:image>'
       :"";
     urls.push('<url><loc>'+xmlEsc(loc)+'</loc>'+modified+'<changefreq>'+(priority==="1.0"?"weekly":"monthly")+'</changefreq><priority>'+priority+'</priority>'+imageTag+'</url>');
