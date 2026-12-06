@@ -11,7 +11,16 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "run_worker_first": [
+      "/api/releases*",
+      "/releases/HYP*",
       "/releases/hyp*"
     ]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hyperproduction-promo",
+      "database_id": "977a10a9-7bc4-4b9b-a614-fe0986391c6a"
+    }
+  ]
 }
