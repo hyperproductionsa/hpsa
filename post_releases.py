@@ -436,7 +436,7 @@ def generate_release_html(cat_no, artist, title, tracks, stores, release_date, r
             track_title += f" ({esc_html(track['mix'])})"
         track_artist = esc_html(track['artist'] or artist)
         tracklist_rows.append(f'''<li class="release-track">
-                            <span class="track-number">{index:02d}</span>
+                            <span class="track-number">{index:02d} </span>
                             <span><span class="track-name">{track_title}</span><span class="track-mix">{track_artist}</span></span>
                             <span class="track-mark" aria-hidden="true">♪</span>
                         </li>''')
