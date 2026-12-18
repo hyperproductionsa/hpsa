@@ -13,12 +13,12 @@ function mapRelease(row) {
     cat:row.cat, artist:row.artist||"", title:row.title||"", release_date:row.release_date||"",
     release_type:row.release_type||"", artwork_url:row.artwork_url||("https://cdn.hyperproduction.co.za/artworks/"+encodeURIComponent(row.cat)+".png"),
     release_url:SITE+"/releases/"+encodeURIComponent(row.cat)+"/", upc:row.upc||"",
-    release_status:row.release_status||"", main_genre:row.main_genre||"",
+    main_genre:row.main_genre||"",
     tracks:Array.isArray(tracks)?tracks:[], stores:Object.fromEntries(STORES.map(k=>[k,stores[STORE_KEYS[k]]||stores[k]||""]))
   };
 }
 async function allReleases(env) {
-  const result=await env.DB.prepare("SELECT cat,artist,title,release_date,release_type,artwork_url,upc,release_status,main_genre,tracks_json,stores_json FROM releases ORDER BY CAST(SUBSTR(cat,4) AS INTEGER) DESC").all();
+  const result=await env.DB.prepare("SELECT cat,artist,title,release_date,release_type,artwork_url,upc,main_genre,tracks_json,stores_json FROM releases ORDER BY CAST(SUBSTR(cat,4) AS INTEGER) DESC").all();
   return (result.results||[]).map(mapRelease);
 }
 async function findRelease(env,cat) {
