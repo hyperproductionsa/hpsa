@@ -57,12 +57,22 @@ async function releaseSitemap(env) {
   }
   return new Response('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">'+urls.join("")+'</urlset>',{headers:{"Content-Type":"application/xml;charset=utf-8","Cache-Control":"public, max-age=300","X-Content-Type-Options":"nosniff"}});
 }
+function normalizeStoreUrl(store,value) {
+  if(store!=="Apple Music") return value;
+  try {
+    const url=new URL(value);
+    if(url.protocol!=="https:"||!["itunes.apple.com","music.apple.com"].includes(url.hostname.toLowerCase())) return value;
+    url.hostname="music.apple.com";
+    url.pathname=url.pathname.replace(/^\/[a-z]{2}(?=\/|$)/i,"/za");
+    return url.toString();
+  } catch { return value; }
+}
 function releasePage(r) {
   const title=r.title+" | Hyper Production (SA)";
   const description=(r.artist+" - "+r.title+". "+r.tracks.length+" track"+(r.tracks.length===1?"":"s")+". Released "+dateLabel(r.release_date)+" on Hyper Production (SA).").trim();
   const image=r.artwork_url;
   const tracks=r.tracks.map((t,i)=>'<li class="release-track"><span class="track-number">'+String(t.track_number||i+1).padStart(2,"0")+' </span><span><span class="track-name">'+esc(t.title||r.title)+(t.mix?' ('+esc(t.mix)+')':'')+'</span><span class="track-mix">'+esc(t.artist||r.artist)+'</span></span><span class="track-mark" aria-hidden="true">♪</span></li>').join("");
-  const links=STORES.filter(k=>r.stores[k]&&/^https:\/\//i.test(r.stores[k])).map(k=>'<a class="store-link" style="--store-icon:url(\'/logo/dsp-icons/'+STORE_ICONS[k]+'\')" href="'+esc(r.stores[k])+'" target="_blank" rel="noopener noreferrer" aria-label="Listen on '+esc(k)+'"><span class="store-icon" aria-hidden="true"></span></a>').join("");
+  const links=STORES.filter(k=>r.stores[k]&&/^https:\/\//i.test(r.stores[k])).map(k=>'<a class="store-link" style="--store-icon:url(\'/logo/dsp-icons/'+STORE_ICONS[k]+'\')" href="'+esc(normalizeStoreUrl(k,r.stores[k]))+'" target="_blank" rel="noopener noreferrer" aria-label="Listen on '+esc(k)+'"><span class="store-icon" aria-hidden="true"></span></a>').join("");
   const schema={"@context":"https://schema.org","@type":"MusicRelease","name":r.title,"byArtist":{"@type":"MusicGroup","name":r.artist},"catalogNumber":r.cat,"description":description,"image":image,"url":SITE+"/releases/"+r.cat+"/","datePublished":r.release_date,"recordLabel":{"@type":"Organization","name":"Hyper Production (SA)","url":SITE+"/"},"track":r.tracks.map(t=>({"@type":"MusicRecording","name":t.title||r.title,"byArtist":{"@type":"MusicGroup","name":t.artist||r.artist},"isrcCode":t.isrc||undefined}))};
   const schemaText=JSON.stringify(schema).replace(/</g,"\\u003c");
   const sample='<audio id="release-preview" preload="none" src="https://cdn.hyperproduction.co.za/samples/'+encodeURIComponent(r.cat)+'.m4a"></audio><button class="preview-button" id="preview-toggle" type="button" aria-label="Play audio preview" aria-pressed="false"><svg class="play-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.8c0-.8.9-1.3 1.6-.9l10 6.2a1.1 1.1 0 0 1 0 1.8l-10 6.2c-.7.4-1.6-.1-1.6-.9V5.8Z"/></svg><svg class="pause-symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>';
