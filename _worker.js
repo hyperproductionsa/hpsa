@@ -83,6 +83,7 @@ function releasePage(r) {
 async function releaseCatalogFallback(request,env) {
   const asset=await env.ASSETS.fetch(request);
   if(!asset.ok) return asset;
+  if(request.method==="HEAD") return asset;
   const releases=(await allReleases(env)).filter(r=>/^HYP\\d{3,}$/i.test(r.cat));
   const links=releases.map(r=>{
     const label=[r.artist,r.title].filter(Boolean).join(" - ")||r.cat;
